@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>System Monitor Panel</title>
+
+		<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1">
+		<link rel="stylesheet" href="/common/common.css">
+		<link rel="stylesheet" href="panel.css">
+
+		<script src="/polyfills/promisify_chrome.js" defer></script>
+		<script src="/common/settings.js" defer></script>
+
+		<script type="module" src="/common/theme.mjs" defer></script>
+		<script nomodule src="/common/theme.js" defer></script>
+
+		<script src="/common/dark.js" defer></script>
+
+		<script src="/common/common.js" defer></script>
+		<script src="panel.js" defer></script>
+	</head>
+	<body>
+		<div>
+			<label for="cpu_meter">CPU</label>
+			<meter id="cpu_meter" min="0" max="100" low="50" high="75" optimum="0"></meter>
+			<output id="cpu_text"></output> %
+		</div>
+		<div>
+			<label for="ram_meter">RAM</label>
+			<meter id="ram_meter" min="0" max="100" low="80" high="90" optimum="0"></meter>
+			<output id="ram_text"></output>
+		</div>
+		<div id="battery_section">
+			<label for="battery_meter">Battery</label>
+			<meter id="battery_meter" min="0" max="100" low="20" high="30" optimum="80"></meter>
+			<output id="battery_text"></output> %
+		</div>
+	</body>
+</html>

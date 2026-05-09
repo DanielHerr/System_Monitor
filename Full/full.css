@@ -1,0 +1,81 @@
+body {
+	width: fit-content;
+	margin: auto;
+	line-height: 2;
+	text-align: center;
+}
+
+h1, h2 {
+	text-align: center;
+	margin-top: 0;
+	margin-bottom: 0.5em;
+	border-bottom-style: solid;
+	border-bottom-color: inherit;
+}
+h1 {
+	border-bottom-width: medium;
+}
+
+section {
+	width: fit-content;
+	float: left;
+	margin: 1em;
+	text-align: left;
+}
+
+label {
+ display: block;
+ cursor: auto;
+}
+
+meter {
+	transition: width var(--interval, 1s);
+}
+meter::-webkit-meter-inner-element {
+	transition: inherit;
+}
+meter::-webkit-meter-bar {
+	transition: inherit;
+}
+meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value {
+	transition: inherit;
+}
+
+ul {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+}
+li {
+	display: flex;
+	margin-bottom: 0.5em;
+	align-items: flex-end;
+}
+
+label output, label time {
+	margin-left: 0.5em;
+}
+
+label + meter {
+	display: block;
+	width: auto;
+	margin-top: 0.1em;
+	margin-bottom: 0.5em;
+}
+
+li meter {
+	flex-grow: 1;
+	margin-right: 0.25em;
+}
+li output {
+	line-height: 1;
+}
+
+table {
+	border-spacing: 1em;
+	line-height: normal;
+}
+
+nav {
+	clear: both;
+}

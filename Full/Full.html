@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>System Monitor Full</title>
+
+		<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1">
+		<link rel="stylesheet" href="/common/common.css">
+		<link rel="stylesheet" href="full.css">
+
+		<script src="/polyfills/promisify_chrome.js" defer></script>
+		<script src="/common/settings.js" defer></script>
+
+		<script type="module" src="/common/theme.mjs" defer></script>
+		<script nomodule src="/common/theme.js" defer></script>
+
+		<script src="/common/dark.js" defer></script>
+
+		<script src="/common/common.js" defer></script>
+		<script src="/common/links.js" defer></script>
+		<script src="full.js" defer></script>
+	</head>
+	<body>
+		<h1>System Monitor</h1>
+
+		<section>
+			<h2>CPU</h2>
+
+			<label>Average Core Utilization: <output id="average_usage_text">88%</output></label>
+			<meter id="average_usage_meter" min="0" max="100" low="50" high="75" optimum="0"></meter>
+
+			<label>Highest Core Utilization: <output id="high_usage_text">88%</output></label>
+			<meter id="high_usage_meter" min="0" max="100" low="50" high="75" optimum="0"></meter>
+
+			<h3>Individual Core Utilization %</h3>
+			<ul id="cores_usage">
+				<li><meter min="0" max="100" low="50" high="75" optimum="0"></meter><output></output></li>
+			</ul>
+
+			<label>Temperature: <output id="temperature">°C</output></label>
+
+			<label>Logical Core Count: <output id="core_count"></output></label>
+
+			<label>Model: <output id="cpu_model"></output></label>
+		</section>
+		<section>
+			<h2>RAM</h2>
+
+			<label>Capacity: <output id="ram_capacity"></output></label>
+
+			<label>Available: <output id="ram_available"></output></label>
+
+			<meter id="ram_usage_meter" min="0" max="100" low="80" high="90" optimum="0"></meter>
+		</section>
+		<section>
+			<h2>Battery</h2>
+
+			<label>Available: <output id="battery_available"></output>%</label>
+
+			<meter id="battery_meter" min="0" max="100" low="20" high="40" optimum="80"></meter>
+
+			<label><span id="battery_mode">C</span>harging Time: <time id="charge_time"></time></label>
+		</section>
+		<section>
+			<h2>Display</h2>
+			<table>
+				<tr id="display_names">
+					<th scope="row">Name</th>
+				</tr>
+				<tr id="display_widths">
+					<th scope="row">Width <span class="display_scaled">(scaled)</span></th>
+				</tr>
+				<tr id="display_heights">
+					<th scope="row">Height <span class="display_scaled">(scaled)</span></th>
+				</tr>
+				<tr id="display_rates">
+					<th scope="row">Refresh Rate</th>
+				</tr>
+			</table>
+		</section>
+		<section>
+			<h2>Network</h2>
+			<table>
+				<tr id="network_names">
+					<th scope="row">Name</th>
+				</tr>
+				<tr id="network_addresses">
+					<th scope="row">Address</th>
+				</tr>
+			</table>
+		</section>
+		<nav>
+			<a href="Panel/Panel">Panel View</a>
+			<a href="Changelog/Changelog">Changelog</a>
+			<a href="License">License (GPLv3)</a>
+			<a href="https://danielherr.software/Support" target="_blank">Support</a>
+		</nav>
+		<dialog id="error_dialog">
+			<h2>System Monitor Error</h2>
+			<span id="error_message"></span>
+			<a href="https://danielherr.software/Support">Get Support</a>
+			<form method="dialog">
+				<button type="submit">Close</button>
+			</form>
+		</dialog>
+	</body>
+</html>

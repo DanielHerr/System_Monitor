@@ -1,0 +1,78 @@
+html {
+	line-height: 1.5;
+	height: 100%;
+	overflow: hidden;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-evenly;
+	height: 100%;
+	font-size: 22vh;
+	margin: 0;
+	margin-left: 0.2em;
+	margin-right: 0.2em;
+	-webkit-app-region: drag;
+	overflow: hidden;
+}
+
+div {
+	display: flex;
+	flex-grow: 1;
+	align-items: center;
+	min-width: 0;
+}
+
+meter {
+	flex-grow: 1;
+	margin-left: 0.2em;
+	margin-right: 0.2em;
+	transition: width var(--interval, 1s);
+}
+meter::-webkit-meter-inner-element {
+	transition: inherit;
+}
+meter::-webkit-meter-bar {
+	transition: inherit;
+}
+meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value {
+	transition: inherit;
+}
+
+output {
+	white-space: nowrap;
+}
+
+@media(max-aspect-ratio: 5/2) {
+  body {
+    font-size: 8vw;
+  }
+}
+@media(min-aspect-ratio: 15/1) {
+	body {
+		flex-direction: row;
+		font-size: 66vh;
+	}
+	div:nth-child(2) {
+		margin-left: 1em;
+		margin-right: 1em;
+	}
+}
+
+body {
+	color: var(--medium_light_panel_text_color, #000000);
+	background: var(--medium_light_panel_background, #ffffff);
+}
+/* Chrome -75 Windows Mac == Chrome OS -103 == Chrome -113 Linux*/
+html.dark body {
+	color: var(--medium_dark_panel_text_color, #ffffff);
+	background: var(--medium_dark_panel_background, #000000);
+}
+/* Chrome 76+ Windows Mac == Chrome OS 104+ == Chrome 114+ Linux */
+@media(prefers-color-scheme: dark) {
+	body {
+		color: var(--medium_dark_panel_text_color, #ffffff);
+		background: var(--medium_dark_panel_background, #000000);
+	}
+}
